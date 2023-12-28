@@ -3,7 +3,8 @@ TBD: Fill in all sections below, Writing "N/A" if a section is not applicable to
 # Overview
 TBD: Add your project overview, including goals and motivation.
 Include at least one block diagram showing all hardware components and interactions.
-![DE10-Lite top view](../blob/main/img/DE10-Lite-top-view.png)
+![DE10-Lite top view](https://github.com/cu-ecen-aeld/final-project-tham7107/blob/main/img/DE10-Lite-top-view.png?raw=true)
+![DE10-Lite block diagram](https://github.com/cu-ecen-aeld/final-project-tham7107/blob/main/img/DE10-Lite-block-diagram.png?raw=true)
 
 # Target Build System
 TBD: Mention whether you plan to use buildroot or Yocto.
