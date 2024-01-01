@@ -8,11 +8,16 @@ Include at least one block diagram showing all hardware components and interacti
 This project will use buildroot for 32bit RISC-V.
 
 # Hardware Platform
-This section will consist of three parts.  First, we
-will address the hardware board used (Terasic DE10-Lite) and the
-discrete components on the board used by the project.  Secondly, we
-will discuss hardware implemented inside the FPGA.  Finally, we will
-discuss additional hardware (eg, SD-card, sensors) connected to the board.
+
+This section will consist of three parts.  First, we will address the
+hardware board used (Terasic DE10-Lite) and the discrete components on
+the board used by the project.  Secondly, we will discuss hardware
+implemented inside the FPGA.  Finally, we will discuss additional
+hardware (eg, SD-card, sensors) connected to the board.
+
+All hardware necessary for this project is already sourced and
+in-hand.  Nothing needs to be borrowed from the department.
+
 
 ## Hardware Board and Discrete On-Board Components
 
@@ -28,7 +33,7 @@ several sources, including [DigiKey (p/n
 P0466-ND)](https://www.digikey.com/en/products/detail/terasic-inc./P0466/6230089)
 and [Mouser (p/n
 993-P0466)](https://www.mouser.com/ProductDetail/Terasic-Technologies/P0466?qs=oIMkNKxjiKXl3dbisXV%252BjA%3D%3D)
-for $144+shipping, and also direct from Terasic for $140 (academic
+for $144+shipping, and also directly from Terasic for $140 (academic
 price $82)+shipping.
 
 Several onboard components will be used for this project:
@@ -61,8 +66,6 @@ TBD
 TBD
 
 TBD: Mention hardware platform you plan to use.  Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
-
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
 
 # Open Source Projects Used
 TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
