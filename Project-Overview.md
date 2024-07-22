@@ -69,4 +69,4 @@ N/A (individual project)
 Since this is an individual project, the only team member is myself, Thomas Ames.
 
 # Schedule Page
-[Project schedule page](https://github.com/users/tham7107/projects/1/views/1)
+[Project schedule page](https://github.com/users/tham7107/projects/1/views/1?groupedBy%5BcolumnId%5D=122413218)
