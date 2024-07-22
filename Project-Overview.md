@@ -4,7 +4,7 @@ Have you ever gone on vacation and come home to a collection of dead
 houseplants? For people who travel a lot for work or pleasure, keeping
 that favorite plant alive can be tricky. While automatic watering
 systems exist, most are timer-based and have no feedback system to let
-you know if you are over or under watering. You need to spend time
+you know if you are over- or under-watering. You need to spend time
 figuring out how often to run a water cycle, how long the pumps need
 to run, etc.
 
@@ -39,7 +39,7 @@ Additional hardware used:
 I will source this hardware myself, either from Adafruit or Digi-Key (pricing is identical). Prices listed are current as of July 2024.
 
 # Open Source Projects Used
-In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages.
+In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages.
 
 # Previously Discussed Content
 I will not be using the aesdsocket or aesdchar components. I will write a simple char device driver, built on the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read soil moisture values.
@@ -64,7 +64,7 @@ N/A (individual project)
 
 # Team project members
 
-Since this is a individual project, the only team member is myself, Thomas Ames.
+Since this is an individual project, the only team member is myself, Thomas Ames.
 
 # Schedule Page
 TBD: Include link to shared schedule wiki page below.
