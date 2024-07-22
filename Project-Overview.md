@@ -41,7 +41,7 @@ I will source this hardware myself, either from Adafruit or Digi-Key (pricing is
 Additionally, intial developement of the framework of the driver will be done under QEMU to speed up iteration and testing.
 
 # Open Source Projects Used
-In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages.
+In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages. Also, dropbear will be included in the system for remote SSH/SCP/SFTP access during testing and development.
 
 # Previously Discussed Content
 I will not be using the aesdsocket or aesdchar components, or other prior AESD class work from ECEA 5305-5307. I will write a simple char device driver, built on the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read soil moisture values.
