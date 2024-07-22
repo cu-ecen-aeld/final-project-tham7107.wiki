@@ -42,13 +42,13 @@ I will source this hardware myself, either from Adafruit or Digi-Key (pricing is
 In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages.
 
 # Previously Discussed Content
-I will not be using the aesdsocket or aesdchar components. I will write a simple char device driver, built on the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read soil moisture values.
+I will not be using the aesdsocket or aesdchar components, or other prior AESD class work from ECEA 5305-5307. I will write a simple char device driver, built on the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read soil moisture values.
 
 # New Content
 The lectures in week 2 discuss MQTT. This project will publish MQTT messages to the public test broker service at mqtt.eclipseprojects.io:1883. Additionally, we will use the GPIO control in sysfs, which has not been covered in class.
 
 # Shared Material
-ECEA 5348 - *M2M & IoT Interface Design & Protocols for Embedded Systems* had an MQTT programming assignment, which I implemented in Python with the Paho-MQTT client. I will use the same basic framework with the Paho-MQTT client, but I will re-do the implementation in C.
+ECEA 5348 - *M2M & IoT Interface Design & Protocols for Embedded Systems* had an MQTT programming assignment, which I implemented in Python with the Paho-MQTT client. I will use a similar implementation of the Paho-MQTT C client, but I will re-do the implementation in C.
 
 # Source Code Organization
 The primary repository for this project will be https://github.com/cu-ecen-aeld/final-project-tham7107
@@ -69,4 +69,4 @@ N/A (individual project)
 Since this is an individual project, the only team member is myself, Thomas Ames.
 
 # Schedule Page
-TBD: Include link to shared schedule wiki page below.
+[Project schedule page](https://github.com/users/tham7107/projects/1/views/1)
