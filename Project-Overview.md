@@ -59,6 +59,8 @@ The driver for the soil sensor will be hosted at: https://github.com/tham7107/i2
 
 The application for the soil moisture monitor will be hosted at: https://github.com/tham7107/soil-monitor.git
 
+Like the buildroot repository, both the driver and application repositories will be added to the primary repository as submodules.
+
 # Group Overview
 N/A (individual project)
 
