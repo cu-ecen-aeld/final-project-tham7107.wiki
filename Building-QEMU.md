@@ -98,23 +98,23 @@ qemu/build/qemu-system-aarch64 \
 
 # Networking support under QEMU
 
-Networking support under QEMU requires cdc_ether and (possibly) cdc_subset
-modules to be loaded, else eth0 will not appear in ipconfig -a. Loading the
-modules before bringing up the network will allow the DHCP config to work
-as expected. Create a simple `/etc/init.d/S30modules` with the contents below. Add the file to `<repository-base>/base_external/rootfs_overlay/etc/init.d/` to incorporate into the final image.
+Networking support under QEMU requires cdc_ether module to be loaded,
+else eth0 will not appear in ipconfig -a. Loading the module before
+bringing up the network will allow the DHCP config to work as expected.
+Create a simple `/etc/init.d/S30qemu-net` with the contents below.
+Add the file to `<repository-base>/base_external/rootfs_overlay/etc/init.d/`
+to incorporate into the final image.
 
 See <https://stackoverflow.com/questions/61562014/qemu-kernel-for-raspberry-pi-3-with-networking-and-virtio-support> and <https://gitlab.com/qemu-project/qemu/-/issues/198>
 ```
--------------- /etc/init.d/S30modules --------------
 #!/bin/sh
 #
-# Start the network....
+# Start the QEMU network....
 #
 
 case "$1" in
   start)
 	/sbin/modprobe cdc_ether
-	/sbin/modprobe cdc_subset
 	;;
   stop)
 	;;
@@ -128,5 +128,4 @@ case "$1" in
 esac
 
 exit $?
-----------------------------------------------------
 ```
