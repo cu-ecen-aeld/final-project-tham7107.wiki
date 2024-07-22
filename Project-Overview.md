@@ -15,7 +15,7 @@ many of the issues with timer-based systems, allowing watering to take
 into account seasonal needs, increasing demands as the plant grows,
 etc.
 
-The system includes an I2C-based capacitive moisture sensor, a small
+The system includes an I2C-based capacitive soil moisture sensor, a small
 DC submersible pump, and a Raspberry Pi for monitoring and
 control. Additionally, the system will use MQTT to publish status
 messages to a message broker to allow user monitoring of moisture
@@ -37,6 +37,8 @@ Additional hardware used:
 - PVC tubing, 6mm ID, 1 meter, $1.50 ([Adafruit P/N 4545](https://www.adafruit.com/product/4545), [Dig-Key P/N 1528-4545-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4545/11627733))
 
 I will source this hardware myself, either from Adafruit or Digi-Key (pricing is identical). Prices listed are current as of July 2024.
+
+Additionally, intial developement of the framework of the driver will be done under QEMU to speed up iteration and testing.
 
 # Open Source Projects Used
 In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages.
