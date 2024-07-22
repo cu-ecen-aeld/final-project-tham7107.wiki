@@ -53,9 +53,11 @@ error similar to the following:
 
 The solution is to skip building the docs entirely with `--disable-docs`
 
+The output executable will be in <repository-base>/qemu/build/qemu-system-aarch64
+
 # Enabling the serial console in QEMU
 
-To enable serial console support in QEMU, disable bluetooth and enable
+To enable serial console support in QEMU, disable Bluetooth and enable
 serial port 0.  Boot Raspberry Pi Bookworm (Debian 12) in
 qemu-system-aarch64 and make a new DTB with BT disabled and serial 0
 enabled.
