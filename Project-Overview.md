@@ -1,45 +1,70 @@
-TBD: Fill in all sections below, Writing "N/A" if a section is not applicable to your project.
-
 # Overview
-TBD: Add your project overview, including goals and motivation.
-Include at least one block diagram showing all hardware components and interactions.
 
+Have you ever gone on vacation and come home to a collection of dead
+houseplants? For people who travel a lot for work or pleasure, keeping
+that favorite plant alive can be tricky. While automatic watering
+systems exist, most are timer-based and have no feedback system to let
+you know if you are over or under watering. You need to spend time
+figuring out how often to run a water cycle, how long the pumps need
+to run, etc.
+
+This automated plant watering system will use a soil moisture sensor
+to read the moisture level in the soil and periodically drive a pump
+to keep the soil at an appropriate moisture level. This eliminates
+many of the issues with timer-based systems, allowing watering to take
+into account seasonal needs, increasing demands as the plant grows,
+etc.
+
+The system includes an I2C-based capacitive moisture sensor, a small
+DC submersible pump, and a Raspberry Pi for monitoring and
+control. Additionally, the system will use MQTT to publish status
+messages to a message broker to allow user monitoring of moisture
+levels and watering cycles.
+
+![System Block Diagram](https://github.com/cu-ecen-aeld/final-project-tham7107/blob/main/img/block_diagram_small.png?raw=true)
 
 # Target Build System
-TBD: Mention whether you plan to use buildroot or Yocto.
+This project will use buildroot for 64bit ARM (aarch64).
 
 # Hardware Platform
-TBD: Mention hardware platform you plan to use.  Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
+This project will be implemented on a Raspberry Pi 3B+, $35 ([Adafruit P/N 3775](https://www.adafruit.com/product/3775), [Dig-Key P/N 2648-SC0073-ND](https://www.digikey.com/en/products/detail/raspberry-pi/SC0073/8571724))
 
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
+Additional hardware used:
+
+- Capacitive soil moisture sensor, $7.50 ([Adafruit P/N 4026](https://www.adafruit.com/product/4026), [Dig-Key P/N 1528-2753-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4026/9745252))
+- 4-pin female JST PH to 4x 0.1" female wires, to connect soil sensor to Pi headers, $1.50 ([Adafruit P/N 3950](https://www.adafruit.com/product/3950), [Dig-Key P/N 1528-2750-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/3950/9745249))
+- A small 3VDC submersible pump, $2.95 ([Adafruit P/N 4547](https://www.adafruit.com/product/4547), [Dig-Key P/N 1528-4547-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4547/11627730))
+- PVC tubing, 6mm ID, 1 meter, $1.50 ([Adafruit P/N 4545](https://www.adafruit.com/product/4545), [Dig-Key P/N 1528-4545-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4545/11627733))
+
+I will source this hardware myself, either from Adafruit or Digi-Key (pricing is identical). Prices listed are current as of July 2024.
 
 # Open Source Projects Used
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages.
 
 # Previously Discussed Content
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+I will not be using the aesdsocket or aesdchar components. I will write a simple char device driver, built on the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read soil moisture values.
 
 # New Content
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+The lectures in week 2 discuss MQTT. This project will publish MQTT messages to the public test broker service at mqtt.eclipseprojects.io:1883. Additionally, we will use the GPIO control in sysfs, which has not been covered in class.
 
 # Shared Material
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
+ECEA 5348 - *M2M & IoT Interface Design & Protocols for Embedded Systems* had an MQTT programming assignment, which I implemented in Python with the Paho-MQTT client. I will use the same basic framework with the Paho-MQTT client, but I will re-do the implementation in C.
 
 # Source Code Organization
-TBD: Modify the content below:
+The primary repository for this project will be https://github.com/cu-ecen-aeld/final-project-tham7107
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+The buildroot repository will be hosted at https://git.busybox.net/buildroot/. This project will use the latest stable branch, 2024.05.x. Buildroot will be added to the primary repository as a submodule.
 
-ApplicationX code will be hosted in in a repository at [TBD]
+The driver for the soil sensor will be hosted at: https://github.com/tham7107/i2c-soil-drv.git
 
-We request X additional repositories for application Y and Z.
+The application for the soil moisture monitor will be hosted at: https://github.com/tham7107/soil-monitor.git
 
 # Group Overview
-TBD: Fill in this section for group projects, delete it for individual projects
+N/A (individual project)
 
-## Team project members:
+# Team project members
 
-TBD: list members.  List high level role in the project for each member
+Since this is a individual project, the only team member is myself, Thomas Ames.
 
 # Schedule Page
 TBD: Include link to shared schedule wiki page below.
