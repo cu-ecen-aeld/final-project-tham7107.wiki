@@ -53,7 +53,7 @@ error similar to the following:
 
 The solution is to skip building the docs entirely with `--disable-docs`
 
-The output executable will be in <repository-base>/qemu/build/qemu-system-aarch64
+The output executable will be in `<repository-base>/qemu/build/qemu-system-aarch64.`
 
 # Enabling the serial console in QEMU
 
