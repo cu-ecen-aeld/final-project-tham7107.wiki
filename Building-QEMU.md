@@ -53,9 +53,11 @@ error similar to the following:
 
 The solution is to skip building the docs entirely with `--disable-docs`
 
+The output executable will be in `<repository-base>/qemu/build/qemu-system-aarch64.`
+
 # Enabling the serial console in QEMU
 
-To enable serial console support in QEMU, disable bluetooth and enable
+To enable serial console support in QEMU, disable Bluetooth and enable
 serial port 0.  Boot Raspberry Pi Bookworm (Debian 12) in
 qemu-system-aarch64 and make a new DTB with BT disabled and serial 0
 enabled.
@@ -77,25 +79,42 @@ mv merged.dtb bcm2710-rpi-3-b-plus-no-bt-w-uart0.dtb
 
 See <https://forums.raspberrypi.com/viewtopic.php?t=361643>
 
+# Running QEMU
+
+From the repository base directory, run QEMU with:
+
+```
+qemu/build/qemu-system-aarch64 \
+    -echr 0x1c -M raspi3b -m 1G -nographic \
+    -kernel buildroot/output/images/Image \
+    -dtb bcm2710-rpi-3-b-plus-no-bt-w-uart0.dtb \
+    -append "rootwait root=/dev/mmcblk0p2 console=ttyAMA0" \
+    -drive file=buildroot/output/images/sdcard.img,if=sd,format=raw \
+    -device usb-net,netdev=usbnet0 \
+    -netdev user,id=usbnet0,hostfwd=tcp::10022-:22,hostfwd=tcp::9000-:9000
+```
+
+`-echr 0x1c` is optional and a personal preference.  It changes the QEMU escape character from the default of ctrl-a to ctrl-\ (FS or "file separator"), making it easier to use ctrl-a to go to the start of the command line ("emacs-style" bash line editing) at the expense of being able to send a SIGQUIT signal to a foreground process via the keyboard.
+
 # Networking support under QEMU
 
-Networking support under QEMU requires cdc_ether and (possibly) cdc_subset
-modules to be loaded, else eth0 will not appear in ipconfig -a. Loading the
-modules before bringing up the network will allow the DHCP config to work
-as expected. Create a simple `/etc/init.d/S30modules` with the contents below. Add the file to `<repository-base>/base_external/rootfs_overlay/etc/init.d/` to incorporate into the final image.
+Networking support under QEMU requires cdc_ether module to be loaded,
+else eth0 will not appear in ipconfig -a. Loading the module before
+bringing up the network will allow the DHCP config to work as expected.
+Create a simple `/etc/init.d/S30qemu-net` with the contents below.
+Add the file to `<repository-base>/base_external/rootfs_overlay/etc/init.d/`
+to incorporate into the final image.
 
 See <https://stackoverflow.com/questions/61562014/qemu-kernel-for-raspberry-pi-3-with-networking-and-virtio-support> and <https://gitlab.com/qemu-project/qemu/-/issues/198>
 ```
--------------- /etc/init.d/S30modules --------------
 #!/bin/sh
 #
-# Start the network....
+# Start the QEMU network....
 #
 
 case "$1" in
   start)
 	/sbin/modprobe cdc_ether
-	/sbin/modprobe cdc_subset
 	;;
   stop)
 	;;
@@ -109,5 +128,4 @@ case "$1" in
 esac
 
 exit $?
-----------------------------------------------------
 ```
