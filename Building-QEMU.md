@@ -84,6 +84,7 @@ See <https://forums.raspberrypi.com/viewtopic.php?t=361643>
 From the repository base directory, run QEMU with:
 
 ```
+qemu-img resize -f raw buildroot/output/images/sdcard.img 2G
 qemu/build/qemu-system-aarch64 \
     -echr 0x1c -M raspi3b -m 1G -nographic \
     -kernel buildroot/output/images/Image \
@@ -92,6 +93,22 @@ qemu/build/qemu-system-aarch64 \
     -drive file=buildroot/output/images/sdcard.img,if=sd,format=raw \
     -device usb-net,netdev=usbnet0 \
     -netdev user,id=usbnet0,hostfwd=tcp::10022-:22,hostfwd=tcp::9000-:9000
+```
+
+The size of the SD card image, `buildroot/output/images/sdcard.img`, MUST be a power of 2 or QEMU will fail with a message such as:
+```
+qemu-system-aarch64: Invalid SD card size: 152 MiB
+SD card size has to be a power of 2, e.g. 256 MiB.
+You can resize disk images with 'qemu-img resize <imagefile> <new-size>'
+```
+`sdcard.img` is a sparse file. It is safe to resize it to an arbitrary large size with qemu-img, which will retain "sparseness" so no additional disk space will be used.  For example, a minimal buildroot build may create a 153MB sparse file, with only 56MB of disk space actually used. Increasing to 2GB (or larger; well beyond what is needed) will not use any additional disk space. In the example below, we resize the sdcard image from 153MB to 2GB, but still use only 56MB of disk space after the resize.
+```
+$ ls -shl ./buildroot/output/images/sdcard.img
+56M -rw-r--r-- 1 tga tga 153M Jul 23 16:30 ./buildroot/output/images/sdcard.img
+$ qemu-img resize -f raw buildroot/output/images/sdcard.img 2G
+Image resized.
+$ ls -shl ./buildroot/output/images/sdcard.img
+56M -rw-r--r-- 1 tga tga 2.0G Jul 23 16:30 ./buildroot/output/images/sdcard.img
 ```
 
 `-echr 0x1c` is optional and a personal preference.  It changes the QEMU escape character from the default of ctrl-a to ctrl-\ (FS or "file separator"), making it easier to use ctrl-a to go to the start of the command line ("emacs-style" bash line editing) at the expense of being able to send a SIGQUIT signal to a foreground process via the keyboard.
