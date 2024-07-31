@@ -57,11 +57,9 @@ The primary repository for this project will be https://github.com/cu-ecen-aeld/
 
 The buildroot repository will be hosted at https://git.busybox.net/buildroot/. This project will use the latest stable branch, 2024.05.x. Buildroot will be added to the primary repository as a submodule.
 
-The driver for the soil sensor will be hosted at: https://github.com/tham7107/i2c-soil-drv.git
+The driver for the soil sensor and the application for the soil moisture monitor will be hosted at: https://github.com/tham7107/soil-monitor.git
 
-The application for the soil moisture monitor will be hosted at: https://github.com/tham7107/soil-monitor.git
-
-Like the buildroot repository, both the driver and application repositories will be added to the primary repository as submodules.
+Like the buildroot repository, the driver and application repository will be added to the primary repository as submodules.
 
 # Group Overview
 N/A (individual project)
