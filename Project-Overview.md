@@ -38,16 +38,16 @@ Additional hardware used:
 
 I will source this hardware myself, either from Adafruit or Digi-Key (pricing is identical). Prices listed are current as of July 2024.
 
-Additionally, intial developement of the framework of the driver will be done under QEMU to speed up iteration and testing.
+Additionally, initial development of the framework of the driver will be done under QEMU to speed up iteration and testing.
 
 # Open Source Projects Used
-In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages. Also, dropbear will be included in the system for remote SSH/SCP/SFTP access during testing and development.
+In addition to the buildroot platform, this project will use the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read the moisture level and GPIO subsystem to turn the pump on/off. Additionally, we will use the [Paho-MQTT client](https://eclipse.dev/paho/index.php?page=downloads.php) for C to publish MQTT messages. Also, dropbear will be included in the system for remote SSH/SCP/SFTP access during testing and development. Since no hardware real-time clock exists on the RPi, NTPd will be used to keep the RPi time-of-day clock in sync for accurate times in the system log. Finally, the i2c-tools package will be used for i2c debugging.
 
 # Previously Discussed Content
 I will not be using the aesdsocket or aesdchar components, or other prior AESD class work from ECEA 5305-5307. I will write a simple char device driver, built on the [I2C subsystem](https://docs.kernel.org/i2c/index.html) to read soil moisture values.
 
 # New Content
-The lectures in week 2 discuss MQTT. This project will publish MQTT messages to the public test broker service at mqtt.eclipseprojects.io:1883. Additionally, we will use the GPIO control in sysfs, which has not been covered in class.
+The lectures in week 2 discuss MQTT. This project will publish MQTT messages to the public test broker service at tcp://broker.mqtt.cool:1883 (not mqtt.eclipseprojects.io:1883, as previously thought, since tcp://broker.mqtt.cool:1883 includes a web-based test client at https://testclient-cloud.mqtt.cool/). Additionally, we will use the GPIO control in sysfs, which has not been covered in class.
 
 # Shared Material
 ECEA 5348 - *M2M & IoT Interface Design & Protocols for Embedded Systems* had an MQTT programming assignment, which I implemented in Python with the Paho-MQTT client. I will use a similar implementation of the Paho-MQTT C client, but I will re-do the implementation in C.
