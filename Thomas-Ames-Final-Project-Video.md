@@ -24,7 +24,7 @@ My most difficult challenge when implementing this project were:
 
 * Documentation on I2C
 * Mechanical issues around the pump - priming, syphoning, run time and voltage
-* ...
+* QEMU build - figuring out what to add (see - link to doc)
 
 ## Lessons Learned
 
