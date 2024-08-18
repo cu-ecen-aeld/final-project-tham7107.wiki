@@ -70,3 +70,6 @@ Since this is an individual project, the only team member is myself, Thomas Ames
 
 # Schedule Page
 [Project schedule page](https://github.com/users/tham7107/projects/1/views/1?groupedBy%5BcolumnId%5D=122413218)
+
+# Student Video Demos
+[Final Project video page](https://github.com/cu-ecen-aeld/final-project-tham7107/wiki/Thomas-Ames-Final-Project-Video)
