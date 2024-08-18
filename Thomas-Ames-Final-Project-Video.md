@@ -4,7 +4,7 @@ This page provides an overview of Thomas Ames' ECEA5307/AESD Final Project, _Aut
 
 # Video Outline
 
-See <TODO: insert link to video>
+See [Automated Soil Monitoring and Watering Video](https://youtu.be/C7nA9vqZJf0)
 
 The video demonstrates:
 
