@@ -4,7 +4,7 @@ This page provides an overview of Thomas Ames' ECEA5307/AESD Final Project, _Aut
 
 # Video Outline
 
-See [Automated Soil Monitoring and Watering Video](https://youtu.be/C7nA9vqZJf0)
+See [Automated Soil Monitoring and Watering Video](https://youtu.be/C7nA9vqZJf0). Once again, this was a solo project, so I completed all the work shown in this video.
 
 The video demonstrates:
 
@@ -34,4 +34,4 @@ The most important topics I learned from this project were:
 * When working on an IoT system, interfacing to the "real world" often has unexpected challenges. For example, to solve some of my pump issues in a future revision of the project, I would include a check valve between the pump and the discharge hose and place the water supply below the plant. This would prevent the discharge hose from draining back into the water tank and requiring re-priming at each cycle.
 * Sometimes "simpler is better" - originally I was planning to try to figure out how much of a moisture increase a unit of run time would cause, and optimize the run time for subsequent runs. This turned out to be overly complex and error-prone, and not necessary.
 * In order to get the serial console working under QEMU, I spent some time digging into device tree blobs and using dtc (the device tree compiler) to convert dts (device tree source) to dtb (device tree blobs) and also dtb to dts, which gave me more understanding of device trees in general.
-* Most importantly, the project gave me more experience with buildroot by doing it "on my own" vs following step-by-step instructions. As I expect to be using buildroot in a future project, this has been a great experience at improving my skill set.
+* Most importantly, the project gave me more experience with buildroot by doing it "on my own" vs following step-by-step instructions. As I expect to be using buildroot and I2C in a future project, this has been a great experience at improving my skill set.
